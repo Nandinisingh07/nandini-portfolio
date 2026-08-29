@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandini Singh | AI-ML Engineer & GenAI Developer</title>
+    <meta name="description" content="Cinematic, interactive personal portfolio of Nandini Singh - AI-ML Engineer, Generative AI & Agentic Systems Developer, Open Source Contributor.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Outfit:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ================= SYSTEM BOOT LOADER ================= -->
+    <div id="boot-loader" class="boot-loader-overlay">
+        <div class="boot-grid-bg"></div>
+        <div class="boot-logo-container">
+            <div class="boot-ring outer-ring"></div>
+            <div class="boot-ring inner-ring"></div>
+            <div class="boot-initials">N<span class="highlight">S</span></div>
+        </div>
+        <div class="boot-status-box">
+            <div class="boot-header">
+                <span class="label">SYSTEM BOOT</span>
+                <span class="version text-primary">v1.1.0</span>
+            </div>
+            <div class="boot-progress-bar">
+                <div id="boot-progress" class="boot-progress-fill"></div>
+            </div>
+            <div class="boot-footer">
+                <span id="boot-status-text">Initializing core AI modules...</span>
+                <span id="boot-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING PARTICLE CANVAS ================= -->
+    <div class="canvas-wrapper">
+        <canvas id="bg-canvas"></canvas>
+    </div>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+    <nav id="navbar" class="navbar-container">
+        <div class="nav-content">
+            <!-- Brand Logo -->
+            <a href="#home" class="nav-logo">N<span class="highlight">S</span></a>
+            
+            <!-- Desktop Links -->
+            <div class="nav-links-desktop">
+                <a href="#home" class="nav-item active">Home</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="#experience" class="nav-item">Experience</a>
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#education" class="nav-item">Education</a>
+                <a href="#skills" class="nav-item">Skills</a>
+                <a href="#brain" class="nav-item">Brain</a>
+                <a href="#hackathons" class="nav-item">Hackathons</a>
+                <a href="#achievements" class="nav-item">Achievements</a>
+                <a href="#certifications" class="nav-item">Certifications</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <button id="mobile-nav-toggle" class="nav-toggle-btn" aria-label="Toggle Navigation">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="burger-icon"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div id="mobile-nav-drawer" class="mobile-nav-drawer">
+            <a href="#home" class="mobile-nav-item">Home</a>
+            <a href="#about" class="mobile-nav-item">About</a>
+            <a href="#experience" class="mobile-nav-item">Experience</a>
+            <a href="#projects" class="mobile-nav-item">Projects</a>
+            <a href="#education" class="mobile-nav-item">Education</a>
+            <a href="#skills" class="mobile-nav-item">Skills</a>
+            <a href="#brain" class="mobile-nav-item">Brain</a>
+            <a href="#hackathons" class="mobile-nav-item">Hackathons</a>
+            <a href="#achievements" class="mobile-nav-item">Achievements</a>
+            <a href="#certifications" class="mobile-nav-item">Certifications</a>
+            <a href="#contact" class="mobile-nav-item">Contact</a>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN LAYOUT ================= -->
+    <main class="main-content">
+
+        <!-- ================= HERO SECTION ================= -->
+        <section id="home" class="hero-section">
+            <!-- Background Video (Muted, Loop, Autoplay) -->
+            <video class="hero-bg-video" autoplay loop muted playsinline preload="auto" disablePictureInPicture>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-glow-overlay"></div>
+            
+
+            <!-- ================= SOCIAL FLOW COMPONENT ================= -->
+            <div class="social-flow-container" id="social-flow" aria-label="Social links">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/nandinisingh10"
+                   target="_blank" rel="noopener noreferrer"
+                   class="sf-icon sf-linkedin"
+                   data-depth="0.04"
+                   aria-label="LinkedIn Profile">
+                    <div class="sf-glass">
+                        <svg viewBox="0 0 24 24" class="sf-svg" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </div>
+                    <span class="sf-label">LinkedIn</span>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/nandinisingh07"
+                   target="_blank" rel="noopener noreferrer"
+                   class="sf-icon sf-github"
+                   data-depth="0.025"
+                   aria-label="GitHub Profile">
+                    <div class="sf-glass">
+                        <svg viewBox="0 0 24 24" class="sf-svg" aria-hidden="true">
+                            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                        </svg>
+                    </div>
+                    <span class="sf-label">GitHub</span>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:nandinii.singh07@gmail.com"
+                   class="sf-icon sf-mail"
+                   data-depth="0.055"
+                   aria-label="Send Email">
+                    <div class="sf-glass">
+                        <svg viewBox="0 0 24 24" class="sf-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                    </div>
+                    <span class="sf-label">Email</span>
+                </a>
+            </div>
+
+
+            <div class="hero-content">
+                <h1 class="hero-title text-gradient">NANDINI SINGH</h1>
+                <h2 class="hero-subtitle">AI-ML Engineer <span class="divider">|</span> GenAI &amp; Agentic Systems <span class="divider">|</span> Open-Source</h2>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary-glow">View Projects</a>
+                    <button id="play-intro-btn" class="btn btn-glass"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small" style="margin-right: 0.5rem;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Play Intro</button>
+                    <a href="#contact" class="btn btn-glass">Contact Me</a>
+                    <a href="resume.pdf" download class="btn btn-glass">Download CV</a>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="hero-scroll-indicator">
+                <span class="scroll-text">SCROLL DOWN</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section id="about" class="about-section scroll-spy-target">
+            <div class="radial-glow blur-bg-left"></div>
+            <div class="radial-glow blur-bg-right"></div>
+            
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg> Digital Identity</span>
+                    <h2 class="title">About Me</h2>
+                </div>
+
+                <div class="about-grid">
+                    <!-- Bio Content -->
+                    <div class="about-bio-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="bio-tag">AI-ML Engineer</div>
+                        <p class="bio-text">
+                            I am a B.Tech Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning. I build full-stack systems and deploy production-grade ML pipelines focusing on RAG, Computer Vision, and NLP.
+                        </p>
+                        <p class="bio-text">
+                            Active open-source contributor to <strong class="highlight-text">Aeon</strong>, a peer-reviewed ML/DL toolkit, with maintainer-reviewed PRs merged in classification and forecasting. I focus on developing air-gapped secure agentic retrieval setups, biometric automation solutions, and real-time AI classification engines.
+                        </p>
+                        <p class="bio-text">
+                            Passionate about Agentic AI, LangGraph, and Vector Databases, I bridge the gap between heavy ML algorithms and robust, production-ready software architectures.
+                        </p>
+                    </div>
+
+                    <!-- Profile Avatar Column -->
+                    <div class="about-visuals">
+                        <!-- Profile Image Frame -->
+                        <div class="profile-frame-wrapper">
+                            <div class="profile-glow-ring"></div>
+                            <div class="profile-cyber-borders">
+                                <div class="corner top-left"></div>
+                                <div class="corner top-right"></div>
+                                <div class="corner bottom-left"></div>
+                                <div class="corner bottom-right"></div>
+                            </div>
+                            <div class="profile-image-container">
+                                <img src="avatar.jpg" alt="Nandini Singh" class="profile-img">
+                            </div>
+                        </div>
+
+                        <!-- Core Interest Badges -->
+                        <div class="interests-panel glass-panel">
+                            <span class="interests-header">CORE INTERESTS</span>
+                            <div class="interests-list">
+                                <div class="interest-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Agentic RAG Systems</div>
+                                <div class="interest-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg> Time Series DL</div>
+                                <div class="interest-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg> Computer Vision</div>
+                                <div class="interest-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"></path></svg> Multi-Agent Orchestration</div>
+                                <div class="interest-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg> Microservices Architecture</div>
+                                <div class="interest-badge"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="badge-icon"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> NLP &amp; Speech OCR</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EXPERIENCE SECTION ================= -->
+        <section id="experience" class="experience-section scroll-spy-target">
+            <div class="radial-glow blur-bg-left"></div>
+            
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg> Professional Trajectory</span>
+                    <h2 class="title">Experience</h2>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Timeline Card 1: Open Source -->
+                    <div class="timeline-card-wrapper left-slide-in">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-card glass-panel">
+                            <div class="card-accent-border"></div>
+                            <div class="timeline-header">
+                                <span class="tag tag-primary">Open Source Contributor</span>
+                                <span class="date">March 2026 – Present</span>
+                            </div>
+                            <h3 class="company">Aeon Time Series Machine Learning Toolkit</h3>
+                            <h4 class="tech-used">Tech: Python · BSD-licensed · Time Series ML/DL</h4>
+                            <ul class="timeline-bullets">
+                                <li>Contributed core classification and forecasting modules to the peer-reviewed open-source toolkit.</li>
+                                <li>PRs reviewed and merged directly by core project maintainers.</li>
+                                <li>Listed as a recognized contributor on the official Aeon contributor page.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Card 2: AI Horizon Event -->
+                    <div class="timeline-card-wrapper left-slide-in">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-card glass-panel">
+                            <div class="card-accent-border"></div>
+                            <div class="timeline-header">
+                                <span class="tag tag-secondary">Event Anchor &amp; Organiser</span>
+                                <span class="date">2025</span>
+                            </div>
+                            <h3 class="company">AI Horizon 2025 — IIST Indore</h3>
+                            <h4 class="tech-used">GenAI / ML / Community Building</h4>
+                            <ul class="timeline-bullets">
+                                <li>Organized and anchored a 6-day comprehensive AI/ML and GenAI event.</li>
+                                <li>Featured guest lectures from Deloitte, Neuratantra AI, and regional ML experts.</li>
+                                <li>Mentored student attendees in prompt engineering workshops and basic LLM integrations.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Card 3: Clubs Leadership -->
+                    <div class="timeline-card-wrapper left-slide-in">
+                        <div class="timeline-node"></div>
+                        <div class="timeline-card glass-panel">
+                            <div class="card-accent-border"></div>
+                            <div class="timeline-header">
+                                <span class="tag tag-primary">Core Club Member</span>
+                                <span class="date">2024 – Present</span>
+                            </div>
+                            <h3 class="company">AI/ML Club (DEV X) &amp; DSA Club</h3>
+                            <h4 class="tech-used">Mentoring · Technical Workshops · Hackathons</h4>
+                            <ul class="timeline-bullets">
+                                <li>Co-organized university-wide programming hackathons, attracting over 200+ participants.</li>
+                                <li>Mentored 50+ freshman students in Data Structures, Algorithms, and introductory machine learning workflows.</li>
+                                <li>Conducted hands-on workshops on Python for Data Science and basic neural networks.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROJECTS SECTION ================= -->
+        <section id="projects" class="projects-section scroll-spy-target">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="M14 9h5"></path><path d="M14 15h5"></path></svg> 
+                        Featured System Case Studies
+                    </span>
+                    <h2 class="title">Engineering Portfolio</h2>
+                    <p class="description-text">Explore production AI systems, multimodal RAG platforms, and full-stack software. Select any project to enter its spacious case study workspace.</p>
+                </div>
+
+                <!-- ===== DESKTOP VIEW: Spacious Project Desktop Frame ===== -->
+                <div class="projects-desktop-view">
+                    <div class="macbook-device-frame">
+                        <div class="macbook-screen">
+                            
+                            <!-- Top OS Header Bar -->
+                            <div class="pdesktop-topbar">
+                                <div class="pdesktop-traffic">
+                                    <span class="tl tl-red"></span>
+                                    <span class="tl tl-yellow"></span>
+                                    <span class="tl tl-green"></span>
+                                </div>
+                                <div class="pdesktop-title-block">
+                                    <div class="pdesktop-mac-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="pdesktop-main-title">Nandini's <span>Engineering Workspaces</span></div>
+                                        <div class="pdesktop-subtitle">Case Studies &bull; Production Systems &bull; Architecture</div>
+                                    </div>
+                                </div>
+                                <div class="pdesktop-top-right">
+                                    <span class="pdesktop-greeting">System Active &bull; 4 Built Projects</span>
+                                    <div class="pdesktop-sys-status">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                                        <span id="pdesktop-clock">10:30 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Horizontal / Sidebar 4-Project Navigation Selector -->
+                            <div class="pdesktop-workspace-wrapper">
+                                
+                                <div class="pdesktop-project-selector-bar" id="pdesktop-selector-bar">
+                                    <!-- 1. IntelliMesh -->
+                                    <div class="pdesktop-select-card active" data-project-id="intellimesh">
+                                        <div class="pdesktop-select-icon icon-intellimesh">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 9V7M12 17v-2M9 12H7M17 12h-2"/></svg>
+                                        </div>
+                                        <div class="pdesktop-select-text">
+                                            <span class="pdesktop-select-name">IntelliMesh</span>
+                                            <span class="pdesktop-select-sub">Multimodal RAG</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. Complainlytics -->
+                                    <div class="pdesktop-select-card" data-project-id="complainlytics">
+                                        <div class="pdesktop-select-icon icon-complainlytics">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                                        </div>
+                                        <div class="pdesktop-select-text">
+                                            <span class="pdesktop-select-name">Complainlytics</span>
+                                            <span class="pdesktop-select-sub">Complaint AI Platform</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3. Smart Examination Automated System -->
+                                    <div class="pdesktop-select-card" data-project-id="seas">
+                                        <div class="pdesktop-select-icon icon-seas">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+                                        </div>
+                                        <div class="pdesktop-select-text">
+                                            <span class="pdesktop-select-name">SEAS</span>
+                                            <span class="pdesktop-select-sub">Exam Automation</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4. Kisan Saathi -->
+                                    <div class="pdesktop-select-card" data-project-id="kisan_saathi">
+                                        <div class="pdesktop-select-icon icon-kisan">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                                        </div>
+                                        <div class="pdesktop-select-text">
+                                            <span class="pdesktop-select-name">Kisan Saathi</span>
+                                            <span class="pdesktop-select-sub">AI Farmer Platform</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Full-Width Spacious Case Study Inspector Workspace Panel -->
+                                <div class="spacious-workspace-canvas" id="spacious-workspace-canvas">
+                                    <!-- Spacious Header Block -->
+                                    <div class="spacious-header-card">
+                                        <div class="spacious-header-top">
+                                            <span class="spacious-status-badge">● Production Ready</span>
+                                            <span style="font-family:'Fira Code',monospace;font-size:0.65rem;color:rgba(255,255,255,0.4);">REPOSITORY &bull; nandinisingh07/IntelliMesh</span>
+                                        </div>
+                                        <h3 class="spacious-title">IntelliMesh <span style="font-weight:400;font-size:1.1rem;color:rgba(255,255,255,0.5);">&mdash; Air-Gapped Multimodal RAG System</span></h3>
+                                        <p class="spacious-intro">A high-security, 100% offline Multimodal Retrieval-Augmented Generation (RAG) engine engineered for air-gapped environments. Ingests PDFs, scanned documents, audio, and visual payloads with zero cloud exposure.</p>
+                                        
+                                        <div class="spacious-actions-row">
+                                            <a href="https://github.com/nandinisingh07/IntelliMesh" target="_blank" rel="noopener noreferrer" class="spacious-btn-github">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                                Explore Repository on GitHub &rarr;
+                                            </a>
+                                            <a href="https://github.com/nandinisingh07/IntelliMesh" target="_blank" rel="noopener noreferrer" class="spacious-btn-live">
+                                                View System Live Demo
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Large Visual Showcase Area (Real Repository Banner) -->
+                                    <div class="spacious-media-showcase">
+                                        <img src="https://raw.githubusercontent.com/nandinisingh07/IntelliMesh/main/banner.svg" alt="IntelliMesh Real Visual Banner" class="spacious-media-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                        <div class="spacious-media-placeholder" style="display:none;">
+                                            <div class="spacious-placeholder-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                            </div>
+                                            <div class="spacious-placeholder-title">IntelliMesh — Visual Showcase Area</div>
+                                            <div class="spacious-placeholder-sub">Dedicated media container ready for real application UI screenshots, demo video embeds, and screen recordings.</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Project Overview Card -->
+                                    <div class="spacious-section-card">
+                                        <div class="spacious-section-header">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                            Project Overview &amp; Architecture Summary
+                                        </div>
+                                        <div class="spacious-overview-grid">
+                                            <div class="spacious-overview-item">
+                                                <span class="spacious-overview-label">Problem Solved</span>
+                                                <p class="spacious-overview-text">Enterprise research teams &amp; air-gapped institutions cannot use public LLM APIs due to strict data privacy, leak risks, and security compliance.</p>
+                                            </div>
+                                            <div class="spacious-overview-item">
+                                                <span class="spacious-overview-label">What System Does</span>
+                                                <p class="spacious-overview-text">Ingests multi-format documents (PDFs, DOCX, Whisper audio transcriptions, OCR images) into ChromaDB/FAISS vector databases and queries them via local Ollama LLMs.</p>
+                                            </div>
+                                            <div class="spacious-overview-item">
+                                                <span class="spacious-overview-label">Target Audience &amp; Users</span>
+                                                <p class="spacious-overview-text">Built for defense analysts, financial auditors, legal researchers, and air-gapped security teams.</p>
+                                            </div>
+                                            <div class="spacious-overview-item">
+                                                <span class="spacious-overview-label">Key Value Proposition</span>
+                                                <p class="spacious-overview-text">Guarantees 100% offline security, zero API cost, role-based clearance tags, and a self-regulating hallucination guard reporting 0% false positives.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Key Features Card -->
+                                    <div class="spacious-section-card">
+                                        <div class="spacious-section-header">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                            Key Platform Features
+                                        </div>
+                                        <div class="spacious-features-grid">
+                                            <div class="spacious-feature-card">
+                                                <div class="spacious-feat-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Multimodal Ingestion</div>
+                                                <div class="spacious-feat-desc">PDFs, DOCX, Tesseract OCR for scanned images, and OpenAI Whisper audio payload transcription.</div>
+                                            </div>
+                                            <div class="spacious-feature-card">
+                                                <div class="spacious-feat-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 16 14"/></svg> Air-Gapped Local LLM</div>
+                                                <div class="spacious-feat-desc">Runs Llama 3, Mistral, or Phi-3 locally via Ollama with zero external network calls.</div>
+                                            </div>
+                                            <div class="spacious-feature-card">
+                                                <div class="spacious-feat-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 16 14"/></svg> Dense &amp; Hybrid Vector DB</div>
+                                                <div class="spacious-feat-desc">6-stage dense, keyword, and visual semantic retrieval with FAISS and ChromaDB.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tech Stack Card -->
+                                    <div class="spacious-section-card">
+                                        <div class="spacious-section-header">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                            Technologies &amp; Frameworks Used
+                                        </div>
+                                        <div class="spacious-tech-grid">
+                                            <span class="spacious-tech-tag">Python</span>
+                                            <span class="spacious-tech-tag">FastAPI</span>
+                                            <span class="spacious-tech-tag">ChromaDB</span>
+                                            <span class="spacious-tech-tag">FAISS</span>
+                                            <span class="spacious-tech-tag">Ollama (Llama 3)</span>
+                                            <span class="spacious-tech-tag">Whisper</span>
+                                            <span class="spacious-tech-tag">BLIP</span>
+                                            <span class="spacious-tech-tag">Tesseract OCR</span>
+                                            <span class="spacious-tech-tag">React</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Deep Dive Case Study Section -->
+                                    <div class="spacious-section-card">
+                                        <div class="spacious-section-header">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                            Deep Dive Technical Documentation
+                                        </div>
+                                        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                                            <div class="spacious-deepdive-item">
+                                                <button class="spacious-deepdive-trigger">
+                                                    <span>1. System Architecture &amp; Processing Pipeline</span>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition:transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+                                                </button>
+                                                <div class="spacious-deepdive-body" style="display:block;">
+                                                    Ingested documents are split into semantic chunks, vectorized using local embedding models, and indexed in FAISS/ChromaDB. Audio payloads pass through a local Whisper engine while images are captioned via BLIP before vector storage.
+                                                </div>
+                                            </div>
+                                            <div class="spacious-deepdive-item">
+                                                <button class="spacious-deepdive-trigger">
+                                                    <span>2. Engineering Challenges &amp; Zero-Leakage Solutions</span>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition:transform 0.2s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+                                                </button>
+                                                <div class="spacious-deepdive-body" style="display:none;">
+                                                    Preventing memory overhead on local workstations required optimizing quantization for Ollama models and building custom FAISS index chunking to maintain sub-200ms query response times.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="macbook-body-base"></div>
+                    </div>
+                </div>
+
+                <!-- ===== MOBILE VIEW: 4 Project Touch Cards Carousel ===== -->
+                <div class="projects-mobile-view">
+                    <div class="mobile-carousel-track" id="mobile-carousel-track">
+                        
+                        <!-- Mobile Card 1: IntelliMesh -->
+                        <div class="mobile-project-card glass-panel active">
+                            <div class="card-accent-border"></div>
+                            <div class="mobile-card-header">
+                                <span class="proj-num font-mono">01</span>
+                                <span class="proj-cat">GENAI + RAG</span>
+                            </div>
+                            <h3 class="proj-name">IntelliMesh</h3>
+                            <p class="proj-tagline">"Air-Gapped Multimodal RAG System"</p>
+                            <div class="proj-tech-row">
+                                <span>FastAPI</span><span>ChromaDB</span><span>Ollama</span><span>Whisper</span>
+                            </div>
+                            <a href="https://github.com/nandinisingh07/IntelliMesh" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="margin-top:1rem;font-size:0.8rem;">Explore Repository &rarr;</a>
+                        </div>
+
+                        <!-- Mobile Card 2: Complainlytics -->
+                        <div class="mobile-project-card glass-panel">
+                            <div class="card-accent-border"></div>
+                            <div class="mobile-card-header">
+                                <span class="proj-num font-mono">02</span>
+                                <span class="proj-cat">NLP + AGENTS</span>
+                            </div>
+                            <h3 class="proj-name">Complainlytics</h3>
+                            <p class="proj-tagline">"Bank Complaint Intelligence Platform"</p>
+                            <div class="proj-tech-row">
+                                <span>FastAPI</span><span>SBERT</span><span>FAISS</span><span>LangGraph</span>
+                            </div>
+                            <a href="https://github.com/nandinisingh07/Complainlytics" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="margin-top:1rem;font-size:0.8rem;">Explore Repository &rarr;</a>
+                        </div>
+
+                        <!-- Mobile Card 3: SEAS -->
+                        <div class="mobile-project-card glass-panel">
+                            <div class="card-accent-border"></div>
+                            <div class="mobile-card-header">
+                                <span class="proj-num font-mono">03</span>
+                                <span class="proj-cat">COMPUTER VISION</span>
+                            </div>
+                            <h3 class="proj-name">Smart Examination Automated System</h3>
+                            <p class="proj-tagline">"Biometric Gate &amp; Invigilation Automation"</p>
+                            <div class="proj-tech-row">
+                                <span>InsightFace</span><span>FastAPI</span><span>Docker</span><span>React</span>
+                            </div>
+                            <a href="https://github.com/nandinisingh07/SEAS" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="margin-top:1rem;font-size:0.8rem;">Explore Repository &rarr;</a>
+                        </div>
+
+                        <!-- Mobile Card 4: Kisan Saathi -->
+                        <div class="mobile-project-card glass-panel">
+                            <div class="card-accent-border"></div>
+                            <div class="mobile-card-header">
+                                <span class="proj-num font-mono">04</span>
+                                <span class="proj-cat">AGRITECH + AI</span>
+                            </div>
+                            <h3 class="proj-name">Kisan Saathi</h3>
+                            <p class="proj-tagline">"AI Farmer Platform for Crop &amp; Market Intelligence"</p>
+                            <div class="proj-tech-row">
+                                <span>Django</span><span>Python</span><span>AI / ML</span><span>gTTS</span><span>AgMarkNet</span>
+                            </div>
+                            <a href="https://github.com/nandinisingh07/Kisan-Saathi" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="margin-top:1rem;font-size:0.8rem;">Explore Repository &rarr;</a>
+                        </div>
+
+                    </div>
+                    <!-- Carousel Controls -->
+                    <div class="carousel-controls">
+                        <button class="carousel-control prev" id="proj-prev-btn" aria-label="Previous project">&lsaquo;</button>
+                        <button class="carousel-control next" id="proj-next-btn" aria-label="Next project">&rsaquo;</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- ================= EDUCATION SECTION ================= -->
+        <section id="education" class="education-section scroll-spy-target">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg> Academic Foundation</span>
+                    <h2 class="title">Education</h2>
+                </div>
+
+                <!-- Academic Timeline -->
+                <div class="edu-timeline">
+
+                    <!-- ENTRY 1: School -->
+                    <div class="edu-timeline-entry">
+                        <div class="edu-tl-marker">
+                            <div class="edu-tl-dot school-dot">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path></svg>
+                            </div>
+                            <div class="edu-tl-line"></div>
+                        </div>
+                        <div class="education-card glass-panel edu-tl-card">
+                            <div class="card-accent-border"></div>
+                            <div class="edu-grid">
+                                <div class="edu-main-info">
+                                    <span class="edu-date">School Education</span>
+                                    <h3 class="degree">Little Angels Higher Secondary School</h3>
+                                    <h4 class="institute">Mhow, Indore, Madhya Pradesh, India</h4>
+                                    <div class="edu-badge-row">
+                                        <span class="edu-badge school-badge">Higher Secondary</span>
+                                        <span class="edu-badge loc-badge">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                            Mhow, Indore, MP
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="edu-details-list edu-school-note">
+                                    <p class="edu-school-desc">Foundation of disciplined academic thinking and early interest in technology, science, and logical reasoning that shaped my pursuit of AI &amp; Machine Learning.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ENTRY 2: B.Tech -->
+                    <div class="edu-timeline-entry">
+                        <div class="edu-tl-marker">
+                            <div class="edu-tl-dot btech-dot">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="M12 17V3"/></svg>
+                            </div>
+                        </div>
+                        <div class="education-card glass-panel edu-tl-card edu-active-card">
+                            <div class="card-accent-border"></div>
+                            <span class="edu-active-badge">Currently Enrolled</span>
+                            <div class="edu-grid">
+                                <div class="edu-main-info">
+                                    <span class="edu-date">2023 – 2027</span>
+                                    <h3 class="degree">B.Tech in Artificial Intelligence &amp; Machine Learning</h3>
+                                    <h4 class="institute">Indore Institute of Science &amp; Technology, Indore</h4>
+                                    <div class="cgpa-pill">CGPA: <span class="highlight">7.46 / 10</span></div>
+                                </div>
+                                <div class="edu-details-list">
+                                    <h4 class="list-title">Core Coursework</h4>
+                                    <div class="course-tags">
+                                        <span>Deep Learning</span>
+                                        <span>Time Series Forecasting</span>
+                                        <span>Data Structures &amp; Algorithms</span>
+                                        <span>Database Management</span>
+                                        <span>Computer Vision</span>
+                                        <span>Distributed Systems</span>
+                                        <span>Microservices Engineering</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SKILLS SECTION ================= -->
+        <!-- ================= TECHNICAL SKILLS CONSOLE SECTION ================= -->
+        <section id="skills" class="skills-section scroll-spy-target">
+            <div class="radial-glow blur-bg-right"></div>
+            
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M12 8h6"></path><path d="M12 12h6"></path><path d="M12 16h6"></path><path d="M8 8h.01"></path><path d="M8 12h.01"></path><path d="M8 16h.01"></path></svg> Cognitive Engine</span>
+                    <h2 class="title">Don't just see what I know.</h2>
+                    <h2 class="title" style="margin-top:-0.5rem; color:var(--primary);">See what I can build with it.</h2>
+                </div>
+
+                <div class="console-grid">
+                    <!-- Column 1: The Mixing Console Unit -->
+                    <div class="console-unit-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="console-header-bar">
+                            <span class="console-logo">NANDINI_CONSOLE_v2.0</span>
+                            <div class="console-leds">
+                                <span class="led led-green active"></span>
+                                <span class="led led-yellow"></span>
+                                <span class="led led-red"></span>
+                            </div>
+                        </div>
+
+                        <div class="console-channels">
+                            <!-- Channel 1: Build -->
+                            <div class="console-channel-strip" data-channel="build">
+                                <div class="channel-label">BUILD</div>
+                                <div class="channel-control-area">
+                                    <!-- Fader Slider -->
+                                    <div class="console-fader-track">
+                                        <div class="console-fader-ticks"></div>
+                                        <div class="console-fader-knob" id="fader-build" style="bottom: 70%;"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-value-display" id="val-build">7.0</div>
+                                <span class="channel-sub-label">Fullstack</span>
+                            </div>
+
+                            <!-- Channel 2: Analyze -->
+                            <div class="console-channel-strip" data-channel="analyze">
+                                <div class="channel-label">ANLYZ</div>
+                                <div class="channel-control-area">
+                                    <!-- Rotary Knob -->
+                                    <div class="console-knob-container">
+                                        <div class="console-knob" id="knob-analyze" style="transform: rotate(45deg);">
+                                            <div class="console-knob-pointer"></div>
+                                        </div>
+                                        <div class="knob-ticks"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-value-display" id="val-analyze">80Hz</div>
+                                <span class="channel-sub-label">ML/Data</span>
+                            </div>
+
+                            <!-- Channel 3: Intelligence -->
+                            <div class="console-channel-strip" data-channel="intelligence">
+                                <div class="channel-label">INTEL</div>
+                                <div class="channel-control-area">
+                                    <!-- Graphic Equalizer -->
+                                    <div class="console-eq-bars">
+                                        <div class="eq-bar" style="height: 90%"><div class="eq-fill"></div></div>
+                                        <div class="eq-bar" style="height: 80%"><div class="eq-fill"></div></div>
+                                        <div class="eq-bar" style="height: 95%"><div class="eq-fill"></div></div>
+                                    </div>
+                                </div>
+                                <div class="channel-value-display" id="val-intelligence">DB+</div>
+                                <span class="channel-sub-label">GenAI</span>
+                            </div>
+
+                            <!-- Channel 4: Automate -->
+                            <div class="console-channel-strip" data-channel="automate">
+                                <div class="channel-label">AUTO</div>
+                                <div class="channel-control-area">
+                                    <!-- Rocker Toggle Switch -->
+                                    <div class="console-switch-container">
+                                        <input type="checkbox" id="switch-automate" class="console-switch-input" checked>
+                                        <label for="switch-automate" class="console-switch-label"></label>
+                                    </div>
+                                </div>
+                                <div class="channel-value-display" id="val-automate">ON</div>
+                                <span class="channel-sub-label">Loops</span>
+                            </div>
+
+                            <!-- Channel 5: Deploy -->
+                            <div class="console-channel-strip" data-channel="deploy">
+                                <div class="channel-label">DEPL</div>
+                                <div class="channel-control-area">
+                                    <!-- Dial Picker -->
+                                    <div class="console-knob-container">
+                                        <div class="console-knob" id="knob-deploy" style="transform: rotate(-30deg);">
+                                            <div class="console-knob-pointer"></div>
+                                        </div>
+                                        <div class="knob-ticks"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-value-display" id="val-deploy">AWS</div>
+                                <span class="channel-sub-label">Docker</span>
+                            </div>
+
+                            <!-- Channel 6: Communicate -->
+                            <div class="console-channel-strip" data-channel="communicate">
+                                <div class="channel-label">COMM</div>
+                                <div class="channel-control-area">
+                                    <!-- VU Meter -->
+                                    <div class="vu-meter-box">
+                                        <div class="vu-meter-arc"></div>
+                                        <div class="vu-needle" id="needle-communicate" style="transform: rotate(-15deg);"></div>
+                                    </div>
+                                </div>
+                                <div class="channel-value-display" id="val-communicate">Good</div>
+                                <span class="channel-sub-label">Systems</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: System Monitor & Display Screen -->
+                    <div class="console-monitor-card glass-panel" id="console-display">
+                        <div class="card-accent-border"></div>
+                        <div class="monitor-inner">
+                            <div class="monitor-header">
+                                <span class="terminal-dot"></span>
+                                <span class="monitor-title">CAPABILITY_MONITOR // STATUS_OK</span>
+                            </div>
+                            
+                            <div class="monitor-screen">
+                                <!-- Placeholder Screen -->
+                                <div class="monitor-placeholder" id="monitor-placeholder">
+                                    <div class="glitch-text">CONSOLE IDLE // READY</div>
+                                    <p>Select any console channel or control to inspect module specifications, toolchains, and real-world project applications.</p>
+                                </div>
+                                
+                                <!-- Active Data Screen -->
+                                <div class="monitor-content" id="monitor-content" style="display: none;">
+                                    <div class="monitor-heading">
+                                        <h3 class="monitor-cap-name" id="cap-name">INTELLIGENCE</h3>
+                                        <span class="monitor-cap-level" id="cap-level">Expert</span>
+                                    </div>
+                                    <p class="monitor-cap-desc" id="cap-desc">Agent loops, time-series forecasting, multi-agent frameworks, and vector search systems.</p>
+                                    
+                                    <div class="monitor-skills-section">
+                                        <span class="section-label">ASSOCIATED TOOLCHAIN:</span>
+                                        <div class="monitor-skills-list" id="cap-skills-list">
+                                            <!-- Dynamic tags -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="monitor-projects-section">
+                                        <span class="section-label">PRACTICAL APPLICATIONS:</span>
+                                        <div class="monitor-projects-list" id="cap-projects-list">
+                                            <!-- Dynamic project links -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ask My Stack Experience Section -->
+                <div class="ask-stack-unit glass-panel">
+                    <div class="card-accent-border"></div>
+                    <div class="ask-stack-header">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ask-icon"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                        <h3>Ask My Stack</h3>
+                        <span class="version-tag">STABLE v1.0</span>
+                    </div>
+                    
+                    <div class="ask-stack-grid">
+                        <div class="ask-stack-left">
+                            <p class="terminal-msg">Select a product query to compile Nandini's architecture ingredients and project matches.</p>
+                            
+                            <!-- Clickable recipe triggers -->
+                            <div class="recipe-triggers">
+                                <button class="recipe-btn" data-recipe="ai-chatbot">AI Chatbot</button>
+                                <button class="recipe-btn" data-recipe="rag-assistant">RAG Assistant</button>
+                                <button class="recipe-btn" data-recipe="prediction-system">Prediction System</button>
+                                <button class="recipe-btn" data-recipe="automation-workflow">Automation Workflow</button>
+                                <button class="recipe-btn" data-recipe="fullstack-app">Full-Stack Application</button>
+                                <button class="recipe-btn" data-recipe="intelligent-product">Intelligent Product</button>
+                            </div>
+                            
+                            <!-- Custom Query Input Field -->
+                            <div class="custom-query-box">
+                                <input type="text" id="query-input" placeholder="What do you want to build? (e.g. RAG)..." autocomplete="off">
+                                <button id="query-submit-btn">Compile Stack</button>
+                            </div>
+                        </div>
+
+                        <div class="ask-stack-right">
+                            <div class="terminal-output-screen" id="terminal-screen">
+                                <div class="terminal-line"><span class="cmd-prompt">nandini@terminal:~$</span> waiting for stack compilation query...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= INSIDE NANDINI'S BRAIN SECTION ================= -->
+        <section id="brain" class="brain-section scroll-spy-target">
+            <div class="radial-glow blur-bg-left"></div>
+            
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Cognitive Engine</span>
+                    <h2 class="title">Inside Nandini's Brain</h2>
+                    <p class="section-tagline">A visual walkthrough of my problem-solving thought process and product delivery pipeline.</p>
+                </div>
+
+                <div class="brain-grid">
+                    <!-- Column 1: Abstract Orbital Thinking Diagram -->
+                    <div class="brain-diagram-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="brain-diagram-container">
+                            <svg class="brain-svg" viewBox="0 0 450 450" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="rgba(212, 175, 55, 0.4)" />
+                                        <stop offset="70%" stop-color="rgba(212, 175, 55, 0.08)" />
+                                        <stop offset="100%" stop-color="transparent" />
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Central Core (Idea) -->
+                                <circle cx="225" cy="225" r="40" fill="url(#coreGlow)" />
+                                <circle cx="225" cy="225" r="24" class="brain-core-solid" fill="#d4af37" stroke="rgba(255,255,255,0.15)" stroke-width="3" />
+                                <text x="225" y="229" fill="#05050a" font-family="'Outfit', sans-serif" font-weight="900" font-size="12" text-anchor="middle">IDEA</text>
+
+                                <!-- Orbital Rings -->
+                                <circle cx="225" cy="225" r="55" class="brain-orbit" data-orbit="1" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <circle cx="225" cy="225" r="78" class="brain-orbit" data-orbit="2" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <circle cx="225" cy="225" r="101" class="brain-orbit" data-orbit="3" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <circle cx="225" cy="225" r="124" class="brain-orbit" data-orbit="4" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <circle cx="225" cy="225" r="147" class="brain-orbit" data-orbit="5" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <circle cx="225" cy="225" r="170" class="brain-orbit" data-orbit="6" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+                                <circle cx="225" cy="225" r="193" class="brain-orbit" data-orbit="7" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+                                <!-- Connection Line (rendered dynamically via JS or empty by default) -->
+                                <line id="brain-connection-line" x1="225" y1="225" x2="225" y2="225" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 4" style="opacity: 0; transition: all 0.3s ease;" />
+
+                                <!-- Stage Nodes -->
+                                <!-- Stage 01: Understand (r=55, angle=-90deg) -->
+                                <g class="brain-node" data-stage="1" style="cursor: pointer;">
+                                    <circle cx="225" cy="170" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="225" cy="170" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="225" y="174" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">01</text>
+                                </g>
+
+                                <!-- Stage 02: Research (r=78, angle=-40deg) -->
+                                <g class="brain-node" data-stage="2" style="cursor: pointer;">
+                                    <circle cx="284.7" cy="174.8" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="284.7" cy="174.8" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="284.7" y="178.8" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">02</text>
+                                </g>
+
+                                <!-- Stage 03: Plan (r=101, angle=10deg) -->
+                                <g class="brain-node" data-stage="3" style="cursor: pointer;">
+                                    <circle cx="324.5" cy="242.6" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="324.5" cy="242.6" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="324.5" y="246.6" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">03</text>
+                                </g>
+
+                                <!-- Stage 04: Build (r=124, angle=60deg) -->
+                                <g class="brain-node" data-stage="4" style="cursor: pointer;">
+                                    <circle cx="287" cy="332.4" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="287" cy="332.4" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="287" y="336.4" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">04</text>
+                                </g>
+
+                                <!-- Stage 05: Add Intelligence (r=147, angle=120deg) -->
+                                <g class="brain-node" data-stage="5" style="cursor: pointer;">
+                                    <circle cx="151.5" cy="352.3" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="151.5" cy="352.3" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="151.5" y="356.3" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">05</text>
+                                </g>
+
+                                <!-- Stage 06: Test & Improve (r=170, angle=180deg) -->
+                                <g class="brain-node" data-stage="6" style="cursor: pointer;">
+                                    <circle cx="55" cy="225" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="55" cy="225" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="55" y="229" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">06</text>
+                                </g>
+
+                                <!-- Stage 07: Real-World Impact (r=193, angle=240deg) -->
+                                <g class="brain-node" data-stage="7" style="cursor: pointer;">
+                                    <circle cx="128.5" cy="57.8" r="16" class="node-glow" fill="none" stroke="none" />
+                                    <circle cx="128.5" cy="57.8" r="12" class="node-circle" fill="var(--midnight)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                                    <text x="128.5" y="61.8" class="node-text" fill="var(--text-muted)" font-family="'Fira Code', monospace" font-size="9" font-weight="700" text-anchor="middle">07</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Stage Details Screen Monitor -->
+                    <div class="brain-monitor-card glass-panel" id="brain-display">
+                        <div class="card-accent-border"></div>
+                        <div class="monitor-inner">
+                            <div class="monitor-header">
+                                <span class="terminal-dot"></span>
+                                <span class="monitor-title">THOUGHT_FLOW_MONITOR // nandini_brain.sys</span>
+                            </div>
+                            
+                            <div class="monitor-screen">
+                                <!-- Placeholder Screen -->
+                                <div class="brain-monitor-placeholder" id="brain-placeholder">
+                                    <div class="glitch-text">BRAIN IDLE // READY</div>
+                                    <p>Select any process stage in the thinking cycle to explore Nandini's approach, mindset strengths, core competencies, and practical proof.</p>
+                                </div>
+                                
+                                <!-- Active Data Screen -->
+                                <div class="brain-monitor-content" id="brain-detail-content" style="display: none;">
+                                    <div class="brain-heading">
+                                        <div class="brain-stage-meta">
+                                            <span class="brain-stage-num" id="brain-stage-num">01</span>
+                                            <h3 class="brain-stage-name" id="brain-stage-name">UNDERSTAND</h3>
+                                        </div>
+                                    </div>
+                                    <p class="brain-stage-quote" id="brain-stage-quote">"Understand the real problem before jumping into the solution."</p>
+                                    
+                                    <div class="brain-skills-section">
+                                        <span class="section-label">MINDSET &amp; STRENGTHS:</span>
+                                        <div class="brain-skills-list" id="brain-skills-list">
+                                            <!-- Dynamic tag cloud -->
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="brain-projects-section" id="brain-projects-section" style="display: none;">
+                                        <span class="section-label">PRACTICAL INTEGRATION PROOF:</span>
+                                        <div class="brain-projects-list" id="brain-projects-list">
+                                            <!-- Dynamic project highlights -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HACKATHONS SECTION ================= -->
+        <section id="hackathons" class="achievements-section scroll-spy-target">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Arena &amp; Competitions</span>
+                    <h2 class="title">Hackathons &amp; Arenas</h2>
+                </div>
+
+                <div class="achievements-grid hackathon-stack">
+
+                    <!-- Hackathon Card 1 -->
+                    <div class="achievement-card glass-panel hackathon-card-wide">
+                        <div class="card-accent-border"></div>
+                        <div class="ach-icon bg-gold-tint" style="flex-shrink: 0;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
+                        <div>
+                            <h3 class="ach-title" style="font-size: 1.35rem; margin-bottom: 0.25rem;">HackWise Campus Finalist</h3>
+                            <p class="ach-org" style="color: var(--primary); margin-bottom: 0.5rem;">IIM Indore (IRIS 2026)</p>
+                            <p class="ach-desc">Advanced to Campus Round in the prestigious national-level AI solution building hackathon.</p>
+                        </div>
+                    </div>
+
+                    <!-- Hackathon Card 2: Second Position -->
+                    <div class="achievement-card glass-panel hackathon-card-wide hackathon-winner">
+                        <div class="card-accent-border accent-silver"></div>
+                        <div class="ach-icon bg-silver-tint" style="flex-shrink: 0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                <path d="M4 22h16"/>
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                            </svg>
+                        </div>
+                        <div class="hackathon-card-body">
+                            <div class="hackathon-rank-row">
+                                <span class="rank-badge rank-silver">🥈 2nd Position</span>
+                                <span class="hackathon-event-type">Project Competition</span>
+                            </div>
+                            <h3 class="ach-title" style="font-size: 1.35rem; margin-bottom: 0.25rem;">AI/ML Branch Project Competition</h3>
+                            <p class="ach-org" style="color: var(--primary); margin-bottom: 0.5rem;">Indore Institute of Science &amp; Technology, Indore</p>
+                            <p class="ach-desc">Secured Second Position for developing <strong>Complainlytics</strong> — an intelligent complaint analytics and management platform with NLP-driven duplicate detection, dual-agent triage, and real-time resolution workflows.</p>
+                            <div class="hackathon-project-link">
+                                <span class="project-pill">📁 Project: Complainlytics</span>
+                                <a href="https://github.com/nandinisingh07/Complainlytics" target="_blank" rel="noopener noreferrer" class="view-project-link">
+                                    View on GitHub
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= ACHIEVEMENTS SECTION ================= -->
+        <section id="achievements" class="achievements-section scroll-spy-target">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Milestones &amp; Leadership</span>
+                    <h2 class="title">Achievements &amp; Leadership</h2>
+                </div>
+
+                <div class="achievements-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <!-- Achievement Card 1 -->
+                    <div class="achievement-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="ach-icon bg-gold-tint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                        <h3 class="ach-title">AI/ML Club DEV X Lead</h3>
+                        <p class="ach-org">IIST Indore</p>
+                        <p class="ach-desc">Conduct workshops, programming hackathons, and mentor 50+ freshman students in introductory machine learning workflows.</p>
+                    </div>
+
+                    <!-- Achievement Card 2 -->
+                    <div class="achievement-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="ach-icon bg-blue-tint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg></div>
+                        <h3 class="ach-title">AI Horizon 2025 Anchor</h3>
+                        <p class="ach-org">IIST regional event</p>
+                        <p class="ach-desc">Successfully anchored and organized the 6-day comprehensive AI, GenAI and Deep Learning event.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CERTIFICATIONS SECTION ================= -->
+        <section id="certifications" class="achievements-section scroll-spy-target">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M12 8h6"></path><path d="M12 12h6"></path><path d="M12 16h6"></path><path d="M8 8h.01"></path><path d="M8 12h.01"></path><path d="M8 16h.01"></path></svg> Credentials Vault</span>
+                    <h2 class="title">Certifications &amp; Courses</h2>
+                </div>
+
+                <div class="achievements-grid">
+                    <!-- Cert Card 1 -->
+                    <div class="achievement-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="ach-icon bg-green-tint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></div>
+                        <h3 class="ach-title">AWS Certified Cloud Practitioner</h3>
+                        <p class="ach-org">Amazon Web Services</p>
+                        <p class="ach-desc">Validated solid cloud infrastructure fundamentals, deployment architectures, and secure configurations via official AWS exam.</p>
+                    </div>
+
+                    <!-- Cert Card 2 -->
+                    <div class="achievement-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="ach-icon bg-blue-tint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+                        <h3 class="ach-title">NPTEL Silver Elite Certification</h3>
+                        <p class="ach-org">IITs / NPTEL</p>
+                        <p class="ach-desc">Certified Silver Elite in Deep Learning, Python Data Analytics, and Advanced C++ programming.</p>
+                    </div>
+
+                    <!-- Cert Card 3 -->
+                    <div class="achievement-card glass-panel">
+                        <div class="card-accent-border"></div>
+                        <div class="ach-icon bg-gold-tint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                        <h3 class="ach-title">Kaggle AI Agents Intensive</h3>
+                        <p class="ach-org">Kaggle &amp; Google</p>
+                        <p class="ach-desc">Deep-dived into advanced autonomous architectures, multi-agent frameworks, tool integrations, and task evaluation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <section id="contact" class="contact-section scroll-spy-target">
+            <div class="radial-glow blur-bg-left"></div>
+            
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="subtitle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-header-icon"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg> Signal Gateway</span>
+                    <h2 class="title">Establish Connection</h2>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-panel glass-panel">
+                        <div class="card-accent-border"></div>
+                        <form id="portfolio-contact-form" class="cyber-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name-input">Ident / Name</label>
+                                    <input type="text" id="name-input" placeholder="Enter name" required>
+                                    <div class="input-line"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email-input">Channel / Email</label>
+                                    <input type="email" id="email-input" placeholder="Enter email" required>
+                                    <div class="input-line"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject-input">Topic / Subject</label>
+                                <input type="text" id="subject-input" placeholder="Enter subject" required>
+                                <div class="input-line"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message-input">Payload / Message</label>
+                                <textarea id="message-input" rows="5" placeholder="Transmit message details..." required></textarea>
+                                <div class="input-line"></div>
+                            </div>
+                            <button type="submit" class="btn btn-primary-glow btn-full">Send Message</button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Details -->
+                    <div class="contact-details-panel">
+                        <div class="detail-card glass-panel">
+                            <div class="detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+                            <div class="detail-info">
+                                <span class="label">Phone Channel</span>
+                                <a href="tel:+918109478398" class="val">+91 8109478398</a>
+                            </div>
+                        </div>
+
+                        <div class="detail-card glass-panel">
+                            <div class="detail-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></div>
+                            <div class="detail-info">
+                                <span class="label">Email Inbox</span>
+                                <a href="mailto:nandinii.singh07@gmail.com" class="val">nandinii.singh07@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="detail-card glass-panel">
+                            <div class="detail-icon"><svg viewBox="0 0 24 24" fill="currentColor" class="icon-svg-normal"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></div>
+                            <div class="detail-info">
+                                <span class="label">LinkedIn Network</span>
+                                <a href="https://www.linkedin.com/in/nandinisingh10" target="_blank" rel="noopener noreferrer" class="val">nandinisingh10</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <span class="copyright">&copy; 2026 Nandini Singh. All rights reserved.</span>
+            <span class="built-info font-mono">SYSTEM_STATUS: ACTIVE // BUILT_WITH: VANILLA_HTML_CSS_JS</span>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING MUTE CONTROLLER ================= -->
+    <button id="sound-toggle" class="sound-toggle-btn glass-panel" aria-label="Toggle Sound">
+        <!-- SVG volume-x (muted by default) -->
+        <svg id="sound-off-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon active"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line></svg>
+        <!-- SVG volume-2 (playing) -->
+        <svg id="sound-on-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+    </button>
+
+    <!-- ================= INTRO VIDEO MODAL ================= -->
+    <div id="video-modal" class="video-modal-overlay">
+        <div class="video-modal-container glass-panel">
+            <div class="video-modal-header">
+                <span class="window-title">Nandini Singh - Presentation Intro</span>
+                <span id="close-video-btn" class="win-dot win-close" aria-label="Close Video"></span>
+            </div>
+            <div class="video-modal-body">
+                <video id="intro-video-player" controls>
+                    <source src="intro.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Application Logic JS -->
+    <script src="app.js"></script>
+</body>
+</html>
