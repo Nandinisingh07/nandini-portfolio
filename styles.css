@@ -2579,14 +2579,38 @@ section {
     box-shadow: 0 0 10px rgba(245, 230, 211, 0.06);
 }
 
-/* Custom Query Field */
+/* Custom Query Field - Highlighted & Glowing */
 .custom-query-box {
     display: flex;
-    gap: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    background: rgba(0, 0, 0, 0.2);
-    padding: 0.4rem;
-    border-radius: 10px;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1.5px solid rgba(167, 139, 250, 0.5);
+    background: rgba(18, 22, 36, 0.95);
+    padding: 0.5rem 0.6rem 0.5rem 1rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.18), inset 0 0 10px rgba(167, 139, 250, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.custom-query-box:focus-within,
+.custom-query-box:hover {
+    border-color: #a78bfa;
+    box-shadow: 0 0 28px rgba(167, 139, 250, 0.4), 0 4px 20px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+}
+
+.query-input-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a78bfa;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
 }
 
 #query-input {
@@ -2594,27 +2618,42 @@ section {
     background: transparent;
     border: none;
     outline: none;
-    color: var(--text);
-    font-size: 0.85rem;
-    padding-left: 0.5rem;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.3rem 0;
+}
+
+#query-input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.88rem;
+    font-weight: 400;
 }
 
 #query-submit-btn {
-    font-family: 'Fira Code', monospace;
-    font-size: 0.72rem;
-    background: var(--primary);
-    color: var(--midnight);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+    color: #ffffff;
     border: none;
     outline: none;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
     cursor: pointer;
     font-weight: 700;
-    transition: background 0.3s ease;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.4);
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
 }
 
 #query-submit-btn:hover {
-    background: #e6ceba;
+    background: linear-gradient(135deg, #c084fc, #a78bfa);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+    transform: translateY(-1px);
 }
 
 /* Terminal output screen */
@@ -3527,5 +3566,170 @@ a[href*="lovable.app"] {
 /* Suppress any external link-hover icons injected by browser tools */
 a[href]::after {
     content: none !important;
+}
+
+/* =====================================================
+   CLEAN CATEGORISED SKILLS GRID SYSTEM
+   ===================================================== */
+.skills-grid-clean {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0 3rem 0;
+}
+
+.skill-category-card {
+    background: rgba(15, 18, 28, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 1.75rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.skill-category-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(167, 139, 250, 0.4);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 25px rgba(167, 139, 250, 0.12);
+}
+
+.skill-category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a78bfa, #38bdf8, transparent);
+    opacity: 0.6;
+}
+
+.skill-category-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.skill-category-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+
+.skill-category-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f4f4f5;
+    margin: 0;
+}
+
+.skill-tags-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skill-tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #e4e4e7;
+    transition: all 0.25s ease;
+}
+
+.skill-tag-badge:hover {
+    background: rgba(167, 139, 250, 0.12);
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.skill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+}
+
+/* Center Section Header in Skills Section */
+#skills .section-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+}
+
+#skills .section-header .section-tagline {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* Associated Projects Section inside Skill Cards */
+.skill-projects-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.skill-proj-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #a78bfa;
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.skill-proj-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-proj-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #d4d4d8;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.skill-proj-pill:hover {
+    background: rgba(167, 139, 250, 0.2);
+    border-color: #a78bfa;
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
