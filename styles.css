@@ -2848,6 +2848,11 @@ section {
 }
 
 /* Nodes styling inside SVG */
+.brain-node {
+    cursor: pointer;
+    pointer-events: all;
+}
+
 .node-circle {
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     transform-origin: center;
@@ -3731,5 +3736,178 @@ a[href]::after {
     border-color: #a78bfa;
     color: #ffffff;
     transform: translateY(-1px);
+}
+
+/* =====================================================
+   PREMIUM CONTACT FORM SUCCESS STATE
+   ===================================================== */
+.contact-success-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    min-height: 380px;
+    animation: successFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes successFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cyber-form.fade-out {
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: all 0.35s ease;
+    pointer-events: none;
+}
+
+.success-icon-wrapper {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(167, 139, 250, 0.08);
+    border-radius: 50%;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    box-shadow: 0 0 35px rgba(167, 139, 250, 0.25);
+}
+
+.checkmark-svg {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: block;
+    stroke-width: 2.5;
+    stroke: #a78bfa;
+    stroke-miterlimit: 10;
+    box-shadow: inset 0px 0px 0px #a78bfa;
+}
+
+.checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 2.5;
+    stroke-miterlimit: 10;
+    stroke: rgba(167, 139, 250, 0.4);
+    fill: none;
+    animation: checkmarkStroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke: #a78bfa;
+    animation: checkmarkStroke 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
+}
+
+@keyframes checkmarkStroke {
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.success-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 30%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.success-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 0 2rem 0;
+}
+
+.success-actions {
+    width: 100%;
+    max-width: 260px;
+}
+
+#send-another-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#send-another-btn:hover {
+    background: rgba(167, 139, 250, 0.12);
+    border-color: rgba(167, 139, 250, 0.4);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(167, 139, 250, 0.2);
+}
+
+.contact-error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    min-height: 380px;
+    animation: successFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.error-icon-wrapper {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(239, 68, 68, 0.08);
+    border-radius: 50%;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
+}
+
+.error-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f87171;
+    margin: 0 0 0.5rem 0;
+}
+
+.error-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    color: #a1a1aa;
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 0 1.5rem 0;
 }
 
