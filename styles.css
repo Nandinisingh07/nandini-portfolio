@@ -2776,11 +2776,38 @@ section {
     overflow: hidden;
 }
 
+.brain-section .section-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.brain-section .section-header .subtitle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.brain-section .section-header .title {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .section-tagline {
     font-size: 0.9rem;
     color: var(--text-muted);
     margin-top: 0.5rem;
-    max-width: 600px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
 }
 
 .brain-grid {
