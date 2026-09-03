@@ -1478,17 +1478,28 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Helper window opener function for workspace navigation
+    function openProjectWindow(projId) {
+        if (typeof renderSpaciousWorkspace === "function") {
+            renderSpaciousWorkspace(projId);
+        }
+    }
+
     // Connect node event listeners
     brainNodes.forEach(node => {
         const stageIdx = parseInt(node.getAttribute("data-stage"));
+        if (isNaN(stageIdx)) return;
         
         node.addEventListener("mouseenter", () => {
-            // Cancel sweep on manual user hover
             cancelBrainSweep();
             loadBrainStage(stageIdx, true);
         });
 
-        node.addEventListener("click", () => {
+        node.addEventListener("click", (e) => {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
             cancelBrainSweep();
             loadBrainStage(stageIdx, true);
         });
@@ -1589,24 +1600,147 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // ================= CONTACT FORM TRANSCRIPTION INTERCEPT =================
+    // ================= FORMSUBMIT AJAX OFFICIAL SPECIFICATION HANDLER =================
     const contactForm = document.getElementById("portfolio-contact-form");
-    if (contactForm) {
-        contactForm.addEventListener("submit", (e) => {
+    const contactSuccessState = document.getElementById("contact-success-state");
+    const contactErrorState = document.getElementById("contact-error-state");
+    const contactSubmitBtn = document.getElementById("contact-submit-btn");
+    const sendAnotherBtn = document.getElementById("send-another-btn");
+    const tryAgainBtn = document.getElementById("try-again-btn");
+    const errorDescText = document.getElementById("error-desc-text");
+
+    if (contactForm && contactSuccessState && contactErrorState) {
+        contactForm.addEventListener("submit", async (e) => {
             e.preventDefault();
+
+            const name = document.getElementById("name-input").value.trim();
+            const email = document.getElementById("email-input").value.trim();
+            const subject = document.getElementById("subject-input").value.trim() || "New Portfolio Contact Request";
+            const message = document.getElementById("message-input").value.trim();
             
-            const name = document.getElementById("name-input").value;
-            const email = document.getElementById("email-input").value;
-            const subject = document.getElementById("subject-input").value;
-            const message = document.getElementById("message-input").value;
-            
-            console.log(`SUBMITTED FEEDBACK payload // name: ${name}, email: ${email}, subject: ${subject}, message: ${message}`);
-            
-            // High-tech success alert
-            alert(`MESSAGE TRANSMITTED SUCCESSFUL // Welcome to the network, ${name}. Your message has been routed.`);
-            
-            contactForm.reset();
+            if (!name || !email || !message) return;
+
+            // UI Loading State
+            if (contactSubmitBtn) {
+                contactSubmitBtn.disabled = true;
+                contactSubmitBtn.innerText = "Transmitting to FormSubmit Gateway...";
+            }
+
+            const payload = {
+                name: name,
+                email: email,
+                _subject: `[Portfolio Contact] ${subject}`,
+                _replyto: email,
+                _template: "table",
+                _captcha: "false",
+                message: message
+            };
+
+            console.log("=== FORMSUBMIT AJAX REQUEST DEBUG ===");
+            console.log("Target Endpoint: https://formsubmit.co/ajax/nandinii.singh07@gmail.com");
+            console.log("Submitted Payload Data:", payload);
+
+            try {
+                const response = await fetch("https://formsubmit.co/ajax/nandinii.singh07@gmail.com", {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                console.log("=== FORMSUBMIT API RESPONSE ===");
+                console.log("HTTP Status Code:", response.status);
+                console.log("Raw Response JSON:", data);
+
+                // STRICT VERIFICATION:
+                // Only show success animation if response.ok AND (data.success === "true" || data.success === true)
+                if (response.ok && (data.success === "true" || data.success === true)) {
+                    console.log("✓ FormSubmit confirmed success! Transitioning to success animation.");
+                    
+                    contactForm.classList.add("fade-out");
+                    if (typeof playBeep === "function") playBeep("boot");
+
+                    setTimeout(() => {
+                        contactForm.style.display = "none";
+                        contactForm.classList.remove("fade-out");
+                        contactSuccessState.style.display = "flex";
+
+                        const checkmarkSvg = contactSuccessState.querySelector(".checkmark-svg");
+                        if (checkmarkSvg) {
+                            const newSvg = checkmarkSvg.cloneNode(true);
+                            checkmarkSvg.parentNode.replaceChild(newSvg, checkmarkSvg);
+                        }
+                    }, 300);
+                } else {
+                    // FormSubmit returned false (e.g. activation pending or rate limit)
+                    console.warn("⚠ FormSubmit API returned error/unactivated status:", data);
+                    
+                    let userErrorMsg = "Something went wrong. Please try again or contact me directly.";
+                    if (data && data.message) {
+                        if (data.message.toLowerCase().includes("activation")) {
+                            userErrorMsg = "FormSubmit activation email pending! Check nandinii.singh07@gmail.com for the 'Activate Form' email from FormSubmit and click the link to activate form submissions.";
+                        } else {
+                            userErrorMsg = data.message;
+                        }
+                    }
+                    throw new Error(userErrorMsg);
+                }
+            } catch (err) {
+                console.error("❌ FormSubmit Request Failed:", err);
+
+                contactForm.classList.add("fade-out");
+                setTimeout(() => {
+                    contactForm.style.display = "none";
+                    contactForm.classList.remove("fade-out");
+                    
+                    if (errorDescText) {
+                        errorDescText.innerText = err.message || "Something went wrong. Please try again or contact me directly.";
+                    }
+                    contactErrorState.style.display = "flex";
+                }, 300);
+            } finally {
+                if (contactSubmitBtn) {
+                    contactSubmitBtn.disabled = false;
+                    contactSubmitBtn.innerText = "Send Message";
+                }
+            }
         });
+
+        // "Send Another Message" button handler
+        if (sendAnotherBtn) {
+            sendAnotherBtn.addEventListener("click", () => {
+                contactSuccessState.style.animation = "successFadeIn 0.3s ease reverse forwards";
+                if (typeof playBeep === "function") playBeep("click");
+
+                setTimeout(() => {
+                    contactSuccessState.style.display = "none";
+                    contactSuccessState.style.animation = "";
+                    
+                    contactForm.reset();
+                    contactForm.style.display = "block";
+                    contactForm.style.animation = "successFadeIn 0.4s ease-out forwards";
+                }, 280);
+            });
+        }
+
+        // "Try Again" button handler
+        if (tryAgainBtn) {
+            tryAgainBtn.addEventListener("click", () => {
+                contactErrorState.style.animation = "successFadeIn 0.3s ease reverse forwards";
+                if (typeof playBeep === "function") playBeep("click");
+
+                setTimeout(() => {
+                    contactErrorState.style.display = "none";
+                    contactErrorState.style.animation = "";
+                    
+                    contactForm.style.display = "block";
+                    contactForm.style.animation = "successFadeIn 0.4s ease-out forwards";
+                }, 280);
+            });
+        }
     }
 
     // ================= PRESENTATION INTRO VIDEO PLAYER =================
